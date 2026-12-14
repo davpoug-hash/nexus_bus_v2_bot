@@ -34,13 +34,13 @@ def contact(m):
 def site(m):
     bot.reply_to(m, "🌐 Mon site : https://nexusbus.vercel.app")
 
-@app.route('/', methods=['POST'])
-def webhook():
-    json_data = request.get_json()
-    update = telebot.types.Update.de_json(json_data)
-    bot.process_new_updates([update])
-    return "OK", 200
-
-@app.route('/', methods=['GET'])
-def index():
+@app.route('/', methods=['GET', 'POST'])
+@app.route('/<path:path>', methods=['GET', 'POST'])
+def handle(path=None):
+    if request.method == 'POST':
+        json_data = request.get_json()
+        if json_data:
+            update = telebot.types.Update.de_json(json_data)
+            bot.process_new_updates([update])
+        return "OK", 200
     return "Bot Nexus Bus en ligne !"
