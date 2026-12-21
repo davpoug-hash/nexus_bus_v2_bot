@@ -3,7 +3,7 @@ import telebot
 from flask import Flask, request
 
 TOKEN = os.environ.get("BOT_TOKEN")
-bot = telebot.TeleBot(9141910184:AAFR-4dUhkzZDFp_xyq1-48V63lED7FrCJU)
+bot = telebot.TeleBot(token) 
 app = Flask(__name__)
 
 @bot.message_handler(commands=['start'])
