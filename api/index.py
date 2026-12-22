@@ -3,36 +3,65 @@ import telebot
 from flask import Flask, request
 
 TOKEN = os.environ.get("BOT_TOKEN")
-bot = telebot.TeleBot(token) 
+bot = telebot.TeleBot(TOKEN, threaded=False)
 app = Flask(__name__)
+
 
 @bot.message_handler(commands=['start'])
 def start(m):
-    bot.reply_to(m, "Bienvenue sur Nexus Bus 🚌\n\nTape :\n/prix - voir les prix\n/horaires - voir les horaires\n/formation - voir la formation\n/article - lire mon article\n/contact - me contacter")
+    bot.reply_to(
+        m,
+        "Salut, bienvenue chez Nexus Bus 👋\n"
+        "Je suis le bot de Nexus Bus, je travaille même quand le patron dort.\n\n"
+        "Tape :\n"
+        "/prix - Pour voir les prix des sites\n"
+        "/formation - Pour voir la formation\n"
+        "/article - Pour lire mon article sur les bots\n"
+        "/contact - Pour parler à un humain"
+    )
+
 
 @bot.message_handler(commands=['prix'])
 def prix(m):
-    bot.reply_to(m, "💰 PRIX NEXUS BUS\n\nDouala - Yaoundé : 5000 FCFA\nBafoussam - Douala : 4000 FCFA\nBafoussam - Yaoundé : 4500 FCFA")
+    bot.reply_to(
+        m,
+        "Voici mes prix Nexus Bus :\n"
+        "✅ Site simple (1 page) : 20.000F\n"
+        "✅ Site boutique : 50.000F\n"
+        "✅ Bot Telegram pour ta boutique : 30.000F\n\n"
+        "Pour commander, tape /contact"
+    )
 
-@bot.message_handler(commands=['horaires'])
-def horaires(m):
-    bot.reply_to(m, "🕐 HORAIRES\n\nDépart tous les jours : 6h, 9h, 14h\nRéserve ta place avec /contact")
 
 @bot.message_handler(commands=['formation'])
 def formation(m):
-    bot.reply_to(m, "🎓 Formation Nexus Bus : 7 jours pour créer ton site avec ton téléphone, sans ordinateur.\n\nPrix : 5000 FCFA\nTu apprends à mettre ton business en ligne, trouver des clients, et être payé.\n\nPour t'inscrire, tape /contact")
+    bot.reply_to(
+        m,
+        "Formation Nexus Bus : 7 jours pour créer ton site avec ton téléphone, sans ordinateur.\n"
+        "Prix : 5.000F\n"
+        "Tu apprends : créer un site, le mettre en ligne, trouver des clients.\n"
+        "Pour t'inscrire, tape /contact"
+    )
+
 
 @bot.message_handler(commands=['article'])
 def article(m):
-    bot.reply_to(m, "📰 Lis mon article ici : https://nexusbus.vercel.app\n\n95% des gens ne savent pas ça. Tu vas faire partie des 5%.")
+    bot.reply_to(
+        m,
+        "Tu veux savoir comment gagner de l'argent en CRÉANT des bots, pas en CLIQUANT dessus ?\n"
+        "Lis mon article ici : https://nexus-bus-dusky.vercel.app\n\n"
+        "95% des gens ne savent pas ça. Tu vas faire partie des 5%."
+    )
+
 
 @bot.message_handler(commands=['contact'])
 def contact(m):
-    bot.reply_to(m, "📞 Pour me contacter :\n\nÉcris-moi sur WhatsApp : +237 6XX XX XX XX\nDis-moi 'Je viens de ton bot' et je te réponds.")
+    bot.reply_to(
+        m,
+        "Pour me parler directement, écris-moi sur WhatsApp : 699243645\n"
+        "Dis-moi juste « Salut Nexus Bus, je viens de ton bot Telegram »."
+    )
 
-@bot.message_handler(commands=['site'])
-def site(m):
-    bot.reply_to(m, "🌐 Mon site : https://nexusbus.vercel.app")
 
 @app.route('/', methods=['GET', 'POST'])
 @app.route('/<path:path>', methods=['GET', 'POST'])
